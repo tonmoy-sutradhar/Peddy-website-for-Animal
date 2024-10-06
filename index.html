@@ -120,15 +120,18 @@
 
       <section class="">
         <!-- all pets show -->
-        <div
-          id="animal"
-          class="w-8/12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 py-2 border-2 border-gray-200 rounded-lg"
-        ></div>
+        <div class="flex">
+          <div
+            id="animal"
+            class="w-8/12 mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 py-2 border-2 border-gray-200 rounded-lg"
+          ></div>
 
-        <!-- after like pets -->
-        <div
-          class="w-4/12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-3 py-5 border-gray-200 rounded-lg"
-        ></div>
+          <!-- after like pets -->
+          <div
+            id="likeImg-btn"
+            class="w-3/12 mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-3 py-0 border-gray-500 rounded-lg"
+          ></div>
+        </div>
 
         <div id="spinner"></div>
       </section>
@@ -149,7 +152,11 @@
             <div class="modal-action">
               <form method="dialog">
                 <!-- if there is a button in form, it will close the modal -->
-                <button class="btn">Close</button>
+                <button
+                  class="bg-blue-300 border-x-sky-200 rounded-2xl w-full text-center px-52 py-3"
+                >
+                  Close
+                </button>
               </form>
             </div>
           </div>
