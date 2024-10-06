@@ -11,8 +11,14 @@ const loadPets = async () => {
   displayPets(data.pets);
 };
 
+// Display all pets ----->>
 const displayPets = (pets) => {
   const petsContainer = document.getElementById("animal");
+  petsContainer.innerHTML = "";
+
+  if (pets.length === 0) {
+  }
+
   pets.forEach((item) => {
     const { breed, category, date_of_birth, gender, price, image, pet_name } =
       item;
@@ -69,20 +75,29 @@ const displayPets = (pets) => {
   });
 };
 
+// load Button -->>
+const loadCategoryButton = async (id) => {
+  alert(id);
+  const res = await fetch(
+    `https://openapi.programming-hero.com/api/peddy/category/${id}`
+  );
+  const data = await res.json();
+  // console.log(data.data);
+  displayPets(data.data);
+};
+
 const displayCategories = (categories) => {
   const categoryContainer = document.getElementById("categories-btn");
   categories.forEach((item) => {
-    console.log(item);
-
-    // create a button -->>
-    const button = document.createElement("button");
-    button.classList = "btn text-xl font-bold px-9 bg-white border-2  ";
-    // button.innerHTML = item.category;
-    button.innerHTML = `
+    const buttonContainer = document.createElement("div");
+    buttonContainer.innerHTML = `
+      <button onclick="loadCategoryButton('${item.category}')" class="btn text-xl font-bold px-9 bg-white border-2" >
       <img class="w-8 " src="${item.category_icon}" />
       ${item.category}
+
+      </button>
     `;
-    categoryContainer.appendChild(button);
+    categoryContainer.appendChild(buttonContainer);
   });
 };
 
