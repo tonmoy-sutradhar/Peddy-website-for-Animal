@@ -27,13 +27,33 @@ const displayPets = (pets) => {
       <div class="px-3 py-1">
       <h2 class="text-xl font-bold">${pet_name}</h2>
 
-      <p class="text-gray-500 flex gap-1"><img class="w-5" src="https://img.icons8.com/?size=50&id=123612&format=png"/> Breed: ${breed}</p>
+      <p class="text-gray-500 flex gap-1"><img class="w-5" src="https://img.icons8.com/?size=50&id=123612&format=png"/> Breed: ${(item.breed =
+        item.breed?.length == 0 ||
+        item.breed === null ||
+        item.breed === undefined
+          ? "Not Available"
+          : item.breed)}</p>
 
-      <p class="text-gray-500 flex gap-1"><img class="w-5" src="https://image.shutterstock.com/image-vector/thin-line-calendar-icon-mobile-260nw-1020205951.jpg"/> Birth: ${date_of_birth}</p>
+      <p class="text-gray-500 flex gap-1"><img class="w-5" src="https://image.shutterstock.com/image-vector/thin-line-calendar-icon-mobile-260nw-1020205951.jpg"/> Birth: ${(item.date_of_birth =
+        item.date_of_birth?.length == 0 ||
+        item.date_of_birth === null ||
+        item.date_of_birth === undefined
+          ? "Not Available"
+          : item.date_of_birth)}</p>
 
-      <p class="text-gray-500 flex gap-1"><img class="w-5" src="https://img.icons8.com/?size=48&id=Tv19QIBIxxR4&format=png"/> Gender: ${gender}</p>
+      <p class="text-gray-500 flex gap-1"><img class="w-5" src="https://img.icons8.com/?size=48&id=Tv19QIBIxxR4&format=png"/> Gender: ${(item.gender =
+        item.gender?.length == 0 ||
+        item.gender === null ||
+        item.gender === undefined
+          ? "Not Available"
+          : item.gender)}</p>
 
-      <p class="text-gray-500 flex gap-1"><img class="w-5" src="https://img.icons8.com/?size=24&id=89392&format=png"/> price: ${price}</p>
+      <p class="text-gray-500 flex gap-1"><img class="w-5" src="https://img.icons8.com/?size=24&id=89392&format=png"/> price: ${(item.price =
+        item.price?.length == 0 ||
+        item.price === null ||
+        item.price === undefined
+          ? "Not Available"
+          : item.price)}</p>
       
       <p class="border border-b-2 mt-4"> </p>
 
@@ -56,8 +76,12 @@ const displayCategories = (categories) => {
 
     // create a button -->>
     const button = document.createElement("button");
-    button.classList = "btn";
-    button.innerHTML = item.category;
+    button.classList = "btn text-xl font-bold px-9 bg-white border-2  ";
+    // button.innerHTML = item.category;
+    button.innerHTML = `
+      <img class="w-8 " src="${item.category_icon}" />
+      ${item.category}
+    `;
     categoryContainer.appendChild(button);
   });
 };
