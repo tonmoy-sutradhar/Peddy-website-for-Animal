@@ -191,7 +191,7 @@ const displayCategories = (categories) => {
 // view button click
 const viewMoreButton = document.getElementById("viewMoreBtn");
 const petsSection = document.getElementById("all-petsShow");
-
+// ether llasdlf.
 viewMoreButton.addEventListener("click", () => {
   petsSection.scrollIntoView({ behavior: "smooth" });
 });
