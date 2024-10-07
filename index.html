@@ -74,7 +74,7 @@
     <!-- Main section -->
     <main class="w-11/12 mx-auto">
       <!-- Banner section -->
-      <section>
+      <section class="Banner-section">
         <div class="text-center w-6/12 mx-auto pt-5">
           <h2 class="text-gray-400 font-semibold">
             Bringing Families Together ❤️‍🔥
@@ -88,7 +88,9 @@
             the readable content of a page when looking at its layout. The point
             of using Lorem Ipsum is that it has a.
           </p>
-          <button class="btn btn-accent mt-6 text-white">View More</button>
+          <button id="viewMoreBtn" class="btn btn-accent mt-6 text-white">
+            View More
+          </button>
         </div>
         <img class="w-6/12 mx-auto" src="images/pet.webp" alt="" />
       </section>
@@ -118,7 +120,7 @@
         </div>
       </section>
 
-      <section class="">
+      <section id="all-petsShow" class="all-petsShow">
         <!-- all pets show -->
         <div class="flex">
           <div
@@ -129,7 +131,7 @@
           <!-- after like pets -->
           <div
             id="likeImg-btn"
-            class="w-3/12 mx-auto grid grid-cols-2 h-0 gap-3 py-3 border-gray-500 rounded-lg"
+            class="w-3/12 mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 h-0 gap-3 py-3 border-gray-500 rounded-lg"
           ></div>
         </div>
 
@@ -166,7 +168,7 @@
 
     <!-- footer section -->
     <footer
-      class="footer flex justify-between items-center bg-black text-white p-10 mt-6"
+      class="footer grid md:grid-cols-2 lg:grid-cols-3 items-center bg-black text-white p-10 mt-6"
     >
       <nav class="text-gray-400">
         <div class="flex justify-center items-center gap-2">
