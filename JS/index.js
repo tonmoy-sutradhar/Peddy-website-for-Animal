@@ -37,12 +37,21 @@ const displayPetsDetails = (petDetails) => {
   const detailsPets = document.getElementById("modalContent");
   detailsPets.innerHTML = `
   <img class="w-full mx-auto rounded-xl pb-4" src=${image} />
-  <p class="text-gray-500 flex gap-1"><img class="w-5" src="https://img.icons8.com/?size=50&id=123612&format=png"/> Breed: ${breed}</p>
-  <p class="text-gray-500 flex gap-1"><img class="w-5" src="https://image.shutterstock.com/image-vector/thin-line-calendar-icon-mobile-260nw-1020205951.jpg"/> Birth: ${date_of_birth}</p>
-  <p class="text-gray-500 flex gap-1"><img class="w-5" src="https://img.icons8.com/?size=48&id=Tv19QIBIxxR4&format=png"/> Gender: ${gender}</p>
-  <p class="text-gray-500 flex gap-1"><img class="w-5" src="https://img.icons8.com/?size=24&id=89392&format=png"/> price: ${price} $</p>
+  
 
+  <div class="flex justify-between items-center">
+    <div>
+  <p class="text-gray-500 flex gap-1"><img class="w-5" src="https://img.icons8.com/?size=50&id=123612&format=png"/> Breed: ${breed}</p>
+  <p class="text-gray-500 flex gap-1"><img class="w-5" src="https://img.icons8.com/?size=48&id=Tv19QIBIxxR4&format=png"/> Gender: ${gender}</p>
   <p class="text-gray-500 flex gap-1"><img class="w-5" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRqOgqc7ZplWBMhgHLOFlq1UAV2JrmzpiZ3oQ&s"/> vaccinated status: ${vaccinated_status}</p>
+  </div>
+  
+ <div>
+ <p class="text-gray-500 flex gap-1"><img class="w-5" src="https://image.shutterstock.com/image-vector/thin-line-calendar-icon-mobile-260nw-1020205951.jpg"/> Birth: ${date_of_birth}</p>
+  <p class="text-gray-500 flex gap-1"><img class="w-5" src="https://img.icons8.com/?size=24&id=89392&format=png"/> price: ${price} $</p>
+  </div>
+  </div>
+  
 
   <p class = "border-b-2 border-gray-500 mb-4 mt-4"> </p>
   <h1 class="text-xl font-bold pb-3">Detail Information</h1>
@@ -85,9 +94,13 @@ const displayPets = (pets) => {
     petsContainer.classList.add("grid");
   }
 
+  // Sort pets in descending order based on price
+  // pets.sort((a, b) => b.price - a.price);
+
   pets.forEach((item) => {
     const { breed, category, date_of_birth, gender, price, image, pet_name } =
       item;
+
     const div = document.createElement("div");
     div.innerHTML = `
     <div class="rounded-xl w-72 shadow-xl border-2 border-gray-200">
@@ -125,7 +138,7 @@ const displayPets = (pets) => {
         item.price === null ||
         item.price === undefined
           ? "Not Available"
-          : item.price)}</p>
+          : item.price)} $ </p>
       
       <p class="border border-b-2 mt-4"> </p>
 
@@ -174,14 +187,14 @@ const loadCategoryButton = async (id) => {
 
 const displayCategories = (categories) => {
   const categoryContainer = document.getElementById("categories-btn");
+
   categories.forEach((item) => {
     const buttonContainer = document.createElement("div");
     // id="btn-(${item.id})" for active btn
     buttonContainer.innerHTML = `
-      <button onclick="loadCategoryButton('${item.category}')"  class="btn text-xl font-bold px-9 bg-white border-2 category-btn" >
+      <button onclick="loadCategoryButton('${item.category}')"  class="btn  text-xl font-bold px-9 bg-white border-2 category-btn" >
       <img class="w-8 " src="${item.category_icon}" />
       ${item.category}
-
       </button>
     `;
     categoryContainer.appendChild(buttonContainer);
@@ -195,6 +208,39 @@ const petsSection = document.getElementById("all-petsShow");
 viewMoreButton.addEventListener("click", () => {
   petsSection.scrollIntoView({ behavior: "smooth" });
 });
+
+// Sort button
+// Sort pets by price and display
+
+// const sortPetsByPrice = (price) => {
+//   const sortedPets = [price].sort((a, b) => b.price - a.price); // Sort the pets data in descending order
+//   displayPets(sortedPets); // Display sorted pets
+// };
+
+// // Add event listener to "Sort by price" button
+// const sortPriceBtn = document.getElementById("sortPriceBtn");
+// sortPriceBtn.addEventListener("click", sortPetsByPrice);
+
+// loding
+// // Show Loading Spinner for 2 Seconds and Load Data
+// const loadCategoryButton = async (id) => {
+//   // Step 1: Display the loading spinner
+//   document.getElementById("spinner").classList.remove("hidden");
+
+//   // Step 2: Fetch category data after 2 seconds delay
+//   setTimeout(async () => {
+//     try {
+//       const res = await fetch(`https://openapi.programming-hero.com/api/peddy/category/${id}`);
+//       const data = await res.json();
+//       displayPets(data.data);
+//     } catch (error) {
+//       console.error("Error fetching category data:", error);
+//     } finally {
+//       // Step 3: Hide the spinner once data is fetched
+//       document.getElementById("spinner").classList.add("hidden");
+//     }
+//   }, 2000); // 2-second delay
+// };
 
 loadCategory();
 loadPets();
