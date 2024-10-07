@@ -54,28 +54,16 @@ The point of using is that it has a more-or-less normal distribution of letters,
 };
 
 // Click like button
+
 const likeBtnImg = async (petId) => {
   console.log(petId);
-  // const { breed, category, date_of_birth, gender, price, image, pet_name } =
-  //   likeImg;
-  const res = await fetch`https://openapi.programming-hero.com/api/peddy/pets`;
-  const data = await res.json();
-  // console.log(data.pets);
-  displayLikeImg(data.pets);
-};
-
-const displayLikeImg = (petsimgLike) => {
-  console.log(petsimgLike);
-
-  petsimgLike.forEach((item) => {
-    const { image } = petsimgLike;
-    const likeContainer = document.getElementById("likeImg-btn");
-    const LContainer = document.createElement("div");
-    LContainer.innerHTML = `
-      <img class="rounded-lg" src="${item.image}" />
+  const likeContainer = document.getElementById("likeImg-btn");
+  const LContainer = document.createElement("div");
+  LContainer.classList = "border border-gray-300 p-0 rounded-md h-fit";
+  LContainer.innerHTML = `
+      <img class="rounded-lg" src="${petId}" />
     `;
-    likeContainer.appendChild(LContainer);
-  });
+  likeContainer.appendChild(LContainer);
 };
 
 // Display all pets ----->>
@@ -86,10 +74,10 @@ const displayPets = (pets) => {
   if (pets.length === 0) {
     petsContainer.classList.remove("grid");
     petsContainer.innerHTML = `
-    <div class="min-h-[300px] flex flex-col gap-5 justify-center items-center">
+    <div class="min-h-[300px] flex flex-col gap-5 justify-center items-center mb-4">
     <img src="images/error.webp"/>
     <h1 class="text-3xl font-bold">No Information Available</h1>
-    <p class="text-gray-500 text-center w-3/4">Pets are domesticated animals kept for companionship and enjoyment. They often provide emotional support and can include cats, dogs, birds, and small mammals. </p>
+    <p class="text-gray-500 text-center w-3/4 mb-3">Pets are domesticated animals kept for companionship and enjoyment. They often provide emotional support and can include cats, dogs, birds, and small mammals. </p>
     </div>
     `;
     return;
@@ -142,9 +130,7 @@ const displayPets = (pets) => {
       <p class="border border-b-2 mt-4"> </p>
 
       <div class="flex justify-around py-4">
-         <button onclick="likeBtnImg('${
-           item.petId
-         }')" class="btn btn-sm">👍</button>
+         <button onclick="likeBtnImg('${image}')" class="btn btn-sm">👍</button>
          <button class="btn btn-sm text-green-600">Adopt</button>
          <button onclick="loadPetsDetails('${
            item.petId
