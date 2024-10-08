@@ -75,12 +75,21 @@ const likeBtnImg = async (petId) => {
   likeContainer.appendChild(LContainer);
 };
 
+// loding
+const ld = () => {
+  const load = document.getElementById("spinner");
+  console.log(load);
+};
+//////////////////////////////////////////////////////////////////////////
 // Display all pets ----->>
 const displayPets = (pets) => {
+  document.getElementById("spinner").classList.remove(`hidden`);
   const petsContainer = document.getElementById("animal");
+  document.getElementById("all-petsShow").classList.add("hidden");
   petsContainer.innerHTML = "";
 
   if (pets.length === 0) {
+    document.getElementById("spinner").classList.add(`hidden`);
     petsContainer.classList.remove("grid");
     petsContainer.innerHTML = `
     <div class="min-h-[300px] flex flex-col gap-5 justify-center items-center mb-4">
@@ -144,7 +153,7 @@ const displayPets = (pets) => {
 
       <div class="flex justify-around py-4">
          <button onclick="likeBtnImg('${image}')" class="btn btn-sm">👍</button>
-         <button class="btn btn-sm text-green-600">Adopt</button>
+         <button onclick="adoptBtn(this)" class="btn btn-sm text-green-600">Adopt</button>
          <button onclick="loadPetsDetails('${
            item.petId
          }')" class="btn btn-sm text-green-600">Details</button>
@@ -154,19 +163,16 @@ const displayPets = (pets) => {
     `;
     petsContainer.appendChild(div);
   });
+
+  setTimeout(() => {
+    document.getElementById("spinner").classList.add("hidden");
+    document.getElementById("all-petsShow").classList.remove("hidden");
+  }, 2000);
 };
-
-// // Loding screen
-// const loding = () => {
-//   document.getElementById("spinner").style.display = "block";
-
-//   setTimeout(function () {
-//     displayPets(fase);
-//   }, 2000);
-// };
 
 // load Button -->>
 const loadCategoryButton = async (id) => {
+  document.getElementById("all-petsShow").classList.add("hidden");
   fetch(`https://openapi.programming-hero.com/api/peddy/category/${id}`)
     .then((res) => res.json())
     .then((data) => {
@@ -176,13 +182,29 @@ const loadCategoryButton = async (id) => {
       // console.log(activeBtn);
     })
     .catch((error) => console.log(error));
+  setTimeout(() => {
+    document.getElementById("all-petsShow").classList.remove("hidden");
+  }, 2000);
+};
 
-  // const res = await fetch(
-  //   `https://openapi.programming-hero.com/api/peddy/category/${id}`
-  // );
-  // const data = await res.json();
-  // // console.log(data.data);
-  // displayPets(data.data);
+// Adopt button clicked
+const adoptBtn = (btn) => {
+  adoptModal.showModal();
+
+  const countAdopt = document.getElementById("countAdot");
+  const a = countAdopt.innerText;
+  let x = parseInt(a);
+  let y = setInterval(() => {
+    x--;
+    countAdopt.innerText = x;
+    if (x <= 0) {
+      clearInterval(y);
+      adoptModal.close();
+      countAdopt.innerText = a;
+      btn.disabled = true;
+      btn.innerText = "Adopted";
+    }
+  }, 1000);
 };
 
 const displayCategories = (categories) => {
@@ -204,7 +226,6 @@ const displayCategories = (categories) => {
 // view button click
 const viewMoreButton = document.getElementById("viewMoreBtn");
 const petsSection = document.getElementById("all-petsShow");
-// ether llasdlf.
 viewMoreButton.addEventListener("click", () => {
   petsSection.scrollIntoView({ behavior: "smooth" });
 });
@@ -220,27 +241,6 @@ viewMoreButton.addEventListener("click", () => {
 // // Add event listener to "Sort by price" button
 // const sortPriceBtn = document.getElementById("sortPriceBtn");
 // sortPriceBtn.addEventListener("click", sortPetsByPrice);
-
-// loding
-// // Show Loading Spinner for 2 Seconds and Load Data
-// const loadCategoryButton = async (id) => {
-//   // Step 1: Display the loading spinner
-//   document.getElementById("spinner").classList.remove("hidden");
-
-//   // Step 2: Fetch category data after 2 seconds delay
-//   setTimeout(async () => {
-//     try {
-//       const res = await fetch(`https://openapi.programming-hero.com/api/peddy/category/${id}`);
-//       const data = await res.json();
-//       displayPets(data.data);
-//     } catch (error) {
-//       console.error("Error fetching category data:", error);
-//     } finally {
-//       // Step 3: Hide the spinner once data is fetched
-//       document.getElementById("spinner").classList.add("hidden");
-//     }
-//   }, 2000); // 2-second delay
-// };
 
 loadCategory();
 loadPets();
