@@ -88,10 +88,7 @@
           class="flex justify-center gap-24 items-center"
         ></div>
 
-        <div
-          id="spinner"
-          class="flex justify-center items-center w-32 h-32 hidden"
-        >
+        <div id="spinner" class="text-center justify-center mt-7">
           <!-- <p class="text-2xl font-bold">Loading...!</p> -->
           <span class="loading loading-bars loading-lg"></span>
         </div>
@@ -119,8 +116,6 @@
             class="w-3/12 mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 h-0 gap-3 py-3 border-gray-500 rounded-lg"
           ></div>
         </div>
-
-        <!-- <div id="spinner"></div> -->
       </section>
 
       <!-- Modal for pets Details show -->
@@ -151,17 +146,20 @@
       </section>
 
       <!-- Adopt modal -->
-      <!-- Open the modal using ID.showModal() method -->
       <dialog id="adoptModal" class="modal modal-bottom sm:modal-middle">
-        <div class="modal-box">
-          <h3 class="text-lg font-bold">Hello!</h3>
-          <p class="py-4">Press ESC key or click the button below to close</p>
+        <div class="modal-box text-center justify-center">
+          <div class="">
+            <img
+              class="mr-12 pr-7 border-2 border-red-700"
+              src="https://icons.iconarchive.com/icons/google/noto-emoji-people-bodyparts/128/12099-handshake-icon.png"
+              alt=""
+            />
+          </div>
+          <h3 class="text-3xl font-bold">Congrates</h3>
+          <p class="py-4">Adoption Process is Start For your Pet</p>
           <span id="countAdot" class="font-bold text-7xl">3</span>
           <div class="modal-action">
-            <form method="dialog">
-              <!-- if there is a button in form, it will close the modal -->
-              <button class="btn">Close</button>
-            </form>
+            <form method="dialog"></form>
           </div>
         </div>
       </dialog>

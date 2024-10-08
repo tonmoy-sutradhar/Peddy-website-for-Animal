@@ -75,11 +75,6 @@ const likeBtnImg = async (petId) => {
   likeContainer.appendChild(LContainer);
 };
 
-// loding
-const ld = () => {
-  const load = document.getElementById("spinner");
-  console.log(load);
-};
 //////////////////////////////////////////////////////////////////////////
 // Display all pets ----->>
 const displayPets = (pets) => {
