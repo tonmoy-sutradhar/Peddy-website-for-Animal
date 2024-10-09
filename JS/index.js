@@ -75,7 +75,6 @@ const likeBtnImg = async (petId) => {
   likeContainer.appendChild(LContainer);
 };
 
-//////////////////////////////////////////////////////////////////////////
 // Display all pets ----->>
 const displayPets = (pets) => {
   document.getElementById("spinner").classList.remove(`hidden`);
@@ -99,7 +98,7 @@ const displayPets = (pets) => {
   }
 
   // Sort pets in descending order based on price
-  // pets.sort((a, b) => b.price - a.price);
+  pets.sort((a, b) => b.price - a.price);
 
   pets.forEach((item) => {
     const { breed, category, date_of_birth, gender, price, image, pet_name } =
