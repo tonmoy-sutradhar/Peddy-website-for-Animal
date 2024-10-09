@@ -8,11 +8,11 @@ Short description of the project:Peddy is an online pet adoption platform design
 ES6 features used: forEach, arrow-function, async, await, ternary oparetor etc.
 
 
-Live link to the deployed project:
+Live link to the deployed project: https://app.netlify.com/sites/peddy07/deploys
 
 ----------------------------------------------
 
-Private Github Repo Link:
+Private Github Repo Link: https://github.com/programming-hero-web-course2/b10a6-pet-adoption-tonmoy-sutradhar
 
 
-Live Link:
+Live Link: https://peddy07.netlify.app/
